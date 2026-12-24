@@ -2,7 +2,7 @@
 
 A cozy mobile game for one or two players. Everyone aims in secret, all the penguins launch at once, and the iceberg shrinks every round. Last penguins on the ice win.
 
-It is a plain web page: no build step, no server code, no accounts. It runs in any phone browser and can be added to the home screen, where it opens full screen and works offline.
+It is a plain web page: no build step, no server code, no accounts. It runs in any phone browser and can be added to the home screen, where it opens full screen. The first visit saves the whole game, so it works offline after that.
 
 ## Play it
 
@@ -30,6 +30,7 @@ Each player gets one new power-up a round, and whoever has fewer penguins gets t
 | Launch speed, friction, bounce, match length | top of `js/physics.js` |
 | Iceberg shape and shrink steps | `js/ice.js` **and** `ice_radius` in `art/props.py` (they must match) |
 | Computer player | `js/ai.js` |
+| Files saved for offline play | `FILES` in `sw.js` (`npm test` fails if one is missing) |
 
 ## The art
 
