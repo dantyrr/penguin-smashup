@@ -347,6 +347,7 @@ export class View {
     s.t += dt;
     const top = Math.max(this.toWorld(0, this.pad.top + 34).y - SEA * UP / GROUND, Math.min(this.toWorld(0, this.pad.top + 96).y - SEA * UP / GROUND, -iceRadius(Math.PI / 2, this.stage) - 1.5)), tx = s.slot.side * (0.75 + s.slot.i * 1.55), ty = top;
     if (s.t > 0.5) { const dx = tx - s.x, dy = ty - s.y, r = iceRadius(Math.atan2(-s.y, s.x), this.stage) + 1.3, d = Math.hypot(s.x, s.y); const v = Math.min(1, dt * 1.6); s.x += dx * v; s.y += dy * v; if (d < r) { const o = Math.sign(s.x || s.slot.side); s.x += o * dt * 7; } }
+    const side = this.w / 2 / this.ppu - 0.8; if (s.t > 0.5) s.x = clamp(s.x, -side, side);
     const rise = ease(clamp(s.t * 1.6 - 0.4, 0, 1)), bob = Math.sin(this.t * 2.2 + s.n) * 0.07, size = PEN.width * this.ppu * 0.8, x = this.sx(s.x), y = this.sy(s.y, SEA);
     if (rise <= 0) return;
     g.save(); g.beginPath(); g.rect(x - size, y - size * 2, size * 2, size * 2); g.clip();
