@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Penguin Smash-Up</title>
+<meta name="claude:search" content="Penguin Smash-Up is a cozy mobile game for one or two players. Everyone secretly pulls back and aims plush penguins, then all of them launch at once and crash on a shrinking iceberg. Power-ups include a giant penguin, banana peels, a bowling ball and a sleepwalking walrus; coins buy upgrades and hats. Similar to Knockout, sumo or curling-style bumper games.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="description" content="Aim in secret. Launch together. Last penguins on the ice win.">
+<meta name="theme-color" content="#2f97b5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Penguins">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="sea" aria-hidden="true"></canvas>
+<canvas id="ice" aria-label="The iceberg. Pull back on your penguins to aim them."></canvas>
+
+<div id="hud" class="layer" hidden>
+  <header class="top">
+    <button class="round" id="pause" aria-label="Leave match"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="score blue"><span class="who" id="who0">Blue</span><span class="pips" id="pips0"></span></div>
+    <div class="roundno" id="roundno">1</div>
+    <div class="score red"><span class="who" id="who1">Red</span><span class="pips" id="pips1"></span></div>
+    <button class="round snd" aria-label="Sound"></button>
+  </header>
+  <p id="hint" role="status"></p>
+  <footer class="bottom" id="tray">
+    <div class="cards" id="cards"></div>
+    <button class="btn big" id="ready">Ready</button>
+  </footer>
+  <div id="shout" aria-live="assertive"></div>
+</div>
+
+<main id="title" class="layer screen">
+  <div class="poster"></div>
+  <img class="logo" src="assets/logo.webp" alt="Penguin Smash-Up" width="900" height="560">
+  <div class="menu">
+    <p id="loading" class="loading"><span><i></i></span>Waking up the penguins…</p>
+    <div id="mainmenu" class="stack" hidden>
+      <button class="btn big blue" id="play1">1 player</button>
+      <button class="btn big red" id="play2">2 players</button>
+      <div class="row">
+        <button class="btn cream" id="toshop"><img src="assets/ui/coin.webp" alt="" width="34" height="34">Shop</button>
+        <button class="btn cream" id="tohow">How to play</button>
+        <button class="btn cream square snd" aria-label="Sound"></button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section id="rivals" class="layer screen soft" hidden>
+  <div class="sheet"><h2>Who do you want to bonk?</h2><div id="rivallist" class="list"></div><button class="btn cream back">Back</button></div>
+</section>
+
+<section id="versus" class="layer screen soft" hidden>
+  <div class="sheet">
+    <h2>Two players, one phone</h2>
+    <div class="duel"><figure><canvas id="vs0"></canvas><figcaption class="blue">Blue</figcaption></figure><figure><canvas id="vs1"></canvas><figcaption class="red">Red</figcaption></figure></div>
+    <p>Blue aims in secret, then passes the phone to Red. Nobody sees the plan until everyone launches.</p>
+    <label class="switch"><input type="checkbox" id="fair"><span></span><b>Even match</b> Play without shop upgrades</label>
+    <button class="btn big" id="go2">Start</button><button class="btn cream back">Back</button>
+  </div>
+</section>
+
+<section id="pass" class="layer screen" hidden>
+  <div class="passbox"><canvas id="passart"></canvas><h2 id="passto"></h2><p id="passnote"></p><button class="btn big" id="passgo"></button></div>
+</section>
+
+<section id="shop" class="layer screen soft" hidden>
+  <div class="shopwrap">
+    <header class="shophead"><button class="round back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>Shop</h2><div class="purse"><img src="assets/ui/coin.webp" alt="Coins" width="30" height="30"><b id="purse">0</b></div></header>
+    <div class="tabs" id="shopwho"><button data-p="0" class="blue">Blue’s things</button><button data-p="1" class="red">Red’s things</button></div>
+    <div class="shopbody"><canvas id="model"></canvas>
+      <h3>Upgrades</h3><div id="ups" class="list"></div>
+      <h3>Hats</h3><div id="hats" class="hats"></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" class="layer screen soft" hidden>
+  <div class="sheet"><h2>How to play</h2>
+    <ol class="steps">
+      <li><img src="assets/ui/how1.webp" alt="" width="96" height="96"><p><b>Pull back and let go</b>Aim each of your penguins like a slingshot. The arrow shows where it will stop.</p></li>
+      <li><img src="assets/ui/how2.webp" alt="" width="96" height="96"><p><b>Everyone launches at once</b>Knock the other team into the sea. Swimmers are out, but they still cheer.</p></li>
+      <li><img src="assets/ui/how3.webp" alt="" width="96" height="96"><p><b>Watch the crack</b>After every round, the ice outside the blue crack breaks off.</p></li>
+      <li><img src="assets/ui/gift.webp" alt="" width="96" height="96"><p><b>Get silly</b>Play one power-up a round. If you’re behind, you get two new ones.</p></li>
+    </ol>
+    <button class="btn big back">Got it</button></div>
+</section>
+
+<section id="result" class="layer screen" hidden>
+  <div class="resultbox"><canvas id="resart"></canvas><h2 id="restitle"></h2><p id="resnote"></p><div id="pay"></div>
+    <button class="btn big" id="again">Play again</button><div class="row"><button class="btn cream" id="resshop">Shop</button><button class="btn cream" id="home">Home</button></div></div>
+</section>
+
+<section id="leave" class="layer screen dim" hidden>
+  <div class="sheet small"><h2>Leave this match?</h2><p>You’ll lose this match’s coins.</p><button class="btn big" id="stay">Keep playing</button><button class="btn cream" id="quit">Leave</button></div>
+</section>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
