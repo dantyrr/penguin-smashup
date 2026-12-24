@@ -20,11 +20,12 @@ export function rng(seed) {
 /** How far a penguin slides on clear ice when launched at speed v. */
 export const slideDistance = (v) => v / DRAG - (FRICTION / (DRAG * DRAG)) * Math.log(1 + (DRAG * v) / FRICTION);
 
+// Upgrades are kept gentle: any one of them maxed out wins about 7 in 10 even matches, not 10 in 10.
 export function makePenguin(id, team, x, y, up = {}) {
   return {
     id, team, kind: 'penguin', x, y, z: 0, vx: 0, vy: 0, vz: 0,
-    r: PENGUIN_R, m: 1 + 0.10 * (up.belly || 0), giant: false,
-    grip: 1 + 0.22 * (up.grip || 0), kick: 1 + 0.07 * (up.power || 0),
+    r: PENGUIN_R, m: 1 + 0.03 * (up.belly || 0), giant: false,
+    grip: 1 + 0.22 * (up.grip || 0), kick: 1 + 0.04 * (up.power || 0),
     bumped: false, state: 'ice',                 // ice -> falling -> out
   };
 }

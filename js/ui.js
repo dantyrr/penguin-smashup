@@ -57,7 +57,11 @@ export class UI {
 
   versus() {
     [0, 1].forEach((t) => portrait($(`vs${t}`), penguinArt(t, 'cheer', save.players[t].hat), 1.05, 0.05));
-    $('fair').checked = save.fair; this.open('versus');
+    // Fully upgraded penguins nearly always beat plain ones, so start fair when the gap is big.
+    const lv = save.players.map((p) => Object.values(p.up).reduce((a, b) => a + b, 0)), gap = Math.abs(lv[0] - lv[1]) >= 3;
+    $('fair').checked = gap || save.fair;
+    $('fairnote').textContent = gap ? `${TEAMS[lv[0] > lv[1] ? 0 : 1].name} has a lot more upgrades, so they’re off` : 'Play without shop upgrades';
+    this.open('versus');
   }
 
   pass(team, hat, then) {

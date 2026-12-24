@@ -20,7 +20,7 @@ To put it online with GitHub Pages: **Settings > Pages > Deploy from a branch**,
 3. With two players, pass the phone. The first plan is hidden until launch.
 4. Smash. Then the ice outside the blue crack breaks off.
 
-Each player gets one new power-up a round, and whoever has fewer penguins gets two. Both players earn coins for every match, win or lose, and have their own upgrades and hats. **Even match** turns the upgrades off.
+Each player gets one new power-up a round, and whoever has fewer penguins gets two. Both players earn coins for every match, win or lose, and have their own upgrades and hats. **Even match** turns the upgrades off, and switches itself on when one player has far more of them.
 
 ## Changing things
 

@@ -18,8 +18,8 @@ export const HAND_LIMIT = 3;
 export const UPGRADES = {
   grip: { name: 'Grippy boots', icon: 'boot', text: 'Your penguins slide less after they get bumped.', per: (n) => `${n * 22}% more grip` },
   saver: { name: 'Edge saver', icon: 'buoy', text: 'The first penguin to go over the edge climbs back on.', per: (n) => `${n} save${n > 1 ? 's' : ''} per match` },
-  belly: { name: 'Big belly', icon: 'fish', text: 'Heavier penguins hit harder and get pushed less.', per: (n) => `${n * 10}% heavier` },
-  power: { name: 'Rocket flippers', icon: 'rocket', text: 'Launch faster and slide farther.', per: (n) => `${n * 7}% faster` },
+  belly: { name: 'Big belly', icon: 'fish', text: 'Heavier penguins hit harder and get pushed less.', per: (n) => `${n * 3}% heavier` },
+  power: { name: 'Rocket flippers', icon: 'rocket', text: 'Launch faster and slide farther.', per: (n) => `${n * 4}% faster` },
   bag: { name: 'Goodie bag', icon: 'gift', text: 'Start every match with extra power-ups.', per: (n) => `${n} extra power-up${n > 1 ? 's' : ''}` },
 };
 export const UPGRADE_COST = { grip: [70, 140, 260], saver: [90, 180, 320], belly: [70, 140, 260], power: [70, 140, 260], bag: [100, 220] };

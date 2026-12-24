@@ -40,7 +40,7 @@ test('upgrades and the giant do what the shop says', () => {
   assert.ok(run({ belly: 3 }) < plain);
   assert.ok(run({}, true) < plain * 0.4);
   const a = makePenguin(0, 0, 0, 0, { power: 3 }), w = world([a]); w.launch(a, right);
-  assert.ok(a.vx > MAX_SPEED * 1.2);
+  assert.ok(a.vx > MAX_SPEED * 1.1);
 });
 
 test('banana peels trip whoever slides over them, once', () => {
