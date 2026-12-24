@@ -32,6 +32,24 @@ Each player gets one new power-up a round, and whoever has fewer penguins gets t
 | Computer player | `js/ai.js` |
 | Files saved for offline play | `FILES` in `sw.js` (`npm test` fails if one is missing) |
 
+## Also here: Snakes & Acres
+
+A second game, in `snake/`. Steer your snake out of its patch, loop back home, and everything inside the loop is yours. If a rival touches your body while you're out, they beat you and take all your land. First to own half the island wins.
+
+- **Three islands:** Sunny Meadow (easy), Dusty Dunes (medium), Volcano Night (hard). The first win on each unlocks a new snake.
+- **Five power-ups:** hot chili (fast), turtle shell (nobody can bite you), cold snap (slows every rival), big egg (claims land on the spot) and spare skin (survive one bite).
+- **Play it:** `npm start`, then open http://localhost:8080/snake/. On GitHub Pages it sits at `/snake/` next to this game. It works offline after the first visit.
+
+| What | Where |
+| --- | --- |
+| Difficulty, speeds, power-ups, snakes, rivals | `snake/js/data.js` |
+| Rules: land, biting, bumping, power-ups | `snake/js/world.js` |
+| Computer snakes | `snake/js/ai.js` |
+| Look of the islands and land | `snake/js/ground.js` |
+| Pictures (uses `art/lib.py`) | `python snake/art/render.py OUT snake:ember power:chili scene:meadow-0 icon logo`, then `python snake/art/pack.py OUT snake/assets` |
+
+`npm test` checks the rules and plays whole rounds on each island to confirm Easy, Medium and Hard live up to their names.
+
 ## The art
 
 Every character is a 3D model with real fur and knitting, built in Python and path-traced with Blender's Cycles renderer. That keeps all 16 viewing angles, poses and hats consistent. The scripts are in `art/`; the finished pictures are in `assets/`.
