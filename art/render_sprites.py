@@ -14,6 +14,9 @@ def shoot(roots, out, name, dirs):
             continue
         for r in roots:
             r.rotation_euler[2] = math.radians(k * 360 / DIRS)
+            for o in r.children_recursive:                 # bulging eyes and brows must not peek over the head from behind
+                if o.name.split('.')[0] in ('brow', 'eye', 'pup', 'hl'):
+                    o.hide_render = 6 <= k <= 10
         render(p)
 
 
