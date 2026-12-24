@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Snakes & Acres</title>
+<meta name="claude:search" content="Snakes & Acres is a mobile land-grabbing snake game. You steer a snake out of its patch and loop back to claim everything inside, while rivals try to bite your trailing body and take your land. There are three islands (easy, medium, hard) and power-ups such as a turtle shell, hot chili, cold snap, big egg and spare skin. Similar to Paper.io, Splix and other territory capture games.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="description" content="Loop out, grab land, get home before someone bites your tail.">
+<meta name="theme-color" content="#1590b4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Snakes & Acres">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="loading">
+<canvas id="ground" aria-hidden="true"></canvas>
+<canvas id="top" aria-label="The island. Drag to steer your snake."></canvas>
+
+<div id="hud" class="layer" hidden>
+  <div class="left">
+    <button class="round" id="pausebtn" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12"/></svg></button>
+    <canvas id="mini" width="116" height="116" aria-label="Map"></canvas>
+  </div>
+  <div class="goal"><b id="share">0%</b><div class="track"><i id="bar"></i></div><span>Reach 50% to win</span></div>
+  <ol id="rank"></ol>
+  <div class="foot">
+    <p id="hint" role="status"></p>
+    <div class="hand"><div id="spare" hidden><canvas width="100" height="100"></canvas><b></b><span>Spare skin</span></div><div id="slots"></div></div>
+  </div>
+</div>
+
+<main id="title" class="layer screen" hidden>
+  <h1><img src="assets/logo.webp" alt="Snakes & Acres" width="1100" height="560"></h1>
+  <div class="picker">
+    <button class="round" id="prev" aria-label="Previous snake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <canvas id="snake" width="560" height="560" aria-hidden="true"></canvas>
+    <button class="round" id="nextsnake" aria-label="Next snake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <p class="who"><b id="snakename" aria-live="polite"></b><span id="snakelock"></span></p>
+    <div id="dots" aria-hidden="true"></div>
+  </div>
+  <div class="menu">
+    <div id="levels" role="group" aria-label="Difficulty"></div>
+    <p id="levelnote" aria-live="polite"></p>
+    <button class="btn big" id="play" data-first>Play</button>
+    <div class="row"><button class="btn cream" id="howbtn">How to play</button><button class="btn cream square snd"></button></div>
+  </div>
+</main>
+
+<section id="how" class="layer screen dim" hidden>
+  <div class="sheet"><h2>How to play</h2>
+    <p>Drag to steer. Slide out of your land, loop around, and come back: <b>everything inside the loop is yours</b>.</p>
+    <p>While you’re out, your whole body is showing. If a rival touches it, you’re beaten and <b>they get all your land</b>. Do the same to them.</p>
+    <p>On your own land you’re the boss: bump heads with a visitor and they’re out. Own half the island to win.</p>
+    <h3>Power-ups</h3><ul id="powers"></ul>
+    <button class="btn big" id="howdone" data-first>Got it</button></div>
+</section>
+
+<section id="pause" class="layer screen dim" hidden>
+  <div class="sheet small"><h2>Paused</h2><button class="btn big" id="stay" data-first>Keep playing</button>
+    <div class="row"><button class="btn cream" id="restart">Start over</button><button class="btn cream" id="quit">Quit</button><button class="btn cream square snd"></button></div></div>
+</section>
+
+<section id="result" class="layer screen dim" hidden>
+  <div class="sheet small res"><canvas id="resart" width="560" height="560" aria-hidden="true"></canvas><h2 id="restitle"></h2><p id="resnote"></p><div id="stats"></div>
+    <button class="btn big" id="again" data-first>Play again</button><button class="btn cream" id="home">Change snake or island</button></div>
+</section>
+<p id="loading">Waking up the snakes…</p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
